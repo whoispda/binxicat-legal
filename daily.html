@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Binxi Cat — today's daily run. One seeded shelf, one real attempt, same for everyone.">
+<title>Binxi Cat — Daily Run</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         background: linear-gradient(180deg, #14142a 0%, #1d1d3d 60%, #2a2350 100%);
+         color: #e8e8f4; min-height: 100vh; margin: 0;
+         display: flex; align-items: center; justify-content: center; text-align: center; }
+  .card { max-width: 420px; padding: 40px 28px; }
+  .cat { font-size: 64px; }
+  h1 { font-size: 1.5em; margin: .6em 0 .2em; }
+  #day { color: #ffc46b; }
+  p { color: #b9b9d6; line-height: 1.55; }
+  .btn { display: inline-block; margin-top: 18px; padding: 14px 28px; border-radius: 999px;
+         background: #ffc46b; color: #14142a; font-weight: 700; text-decoration: none; }
+  .open { display: block; margin-top: 14px; color: #8f8fb3; font-size: .9em; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="cat">🐈‍⬛</div>
+  <h1>Binxi Cat — <span id="day">Daily Run</span></h1>
+  <p>One seeded shelf. One real attempt. The same chaos for everyone, once a night.</p>
+  <p>Someone challenged you to beat their score — the shelf is waiting.</p>
+  <a class="btn" href="https://apps.apple.com/app/binxi-cat">Get Binxi Cat</a>
+  <a class="open" href="#" id="openApp">Already have it? Open the app</a>
+</div>
+<script>
+  // ?day=N personalizes the headline; the app link tries the custom scheme.
+  var m = location.search.match(/[?&]day=(\d+)/);
+  if (m) document.getElementById('day').textContent = 'Daily #' + m[1];
+  document.getElementById('openApp').addEventListener('click', function (e) {
+    e.preventDefault();
+    location.href = 'binxicat://daily/' + (m ? m[1] : '');
+  });
+</script>
+</body>
+</html>
