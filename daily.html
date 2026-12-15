@@ -3,40 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Binxi Cat — today's daily run. One seeded shelf, one real attempt, same for everyone.">
-<title>Binxi Cat — Daily Run</title>
+<meta name="description" content="Binxi Cat Daily. Everyone gets the same shelf and one try each day.">
+<title>Binxi Cat Daily</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
          background: linear-gradient(180deg, #14142a 0%, #1d1d3d 60%, #2a2350 100%);
          color: #e8e8f4; min-height: 100vh; margin: 0;
          display: flex; align-items: center; justify-content: center; text-align: center; }
-  .card { max-width: 420px; padding: 40px 28px; }
+  .card { max-width: 420px; min-width: 0; padding: 40px 28px; overflow-wrap: anywhere; }
   .cat { font-size: 64px; }
   h1 { font-size: 1.5em; margin: .6em 0 .2em; }
   #day { color: #ffc46b; }
   p { color: #b9b9d6; line-height: 1.55; }
   .btn { display: inline-block; margin-top: 18px; padding: 14px 28px; border-radius: 999px;
          background: #ffc46b; color: #14142a; font-weight: 700; text-decoration: none; }
-  .open { display: block; margin-top: 14px; color: #8f8fb3; font-size: .9em; }
+  .btn[hidden] { display: none; }
+  .install { display: block; margin-top: 12px; padding: 13px 0; color: #e8e8f4; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (max-height: 560px) { body { align-items: flex-start; } .card { padding-block: 16px; } }
+  .hint { font-size: .9em; margin-top: 0; }
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="cat">🐈‍⬛</div>
-  <h1>Binxi Cat — <span id="day">Daily Run</span></h1>
-  <p>One seeded shelf. One real attempt. The same chaos for everyone, once a night.</p>
-  <p>Someone challenged you to beat their score — the shelf is waiting.</p>
-  <a class="btn" href="https://apps.apple.com/app/binxi-cat">Get Binxi Cat</a>
-  <a class="open" href="#" id="openApp">Already have it? Open the app</a>
-</div>
+<main class="card">
+  <div class="cat" aria-hidden="true">🐈‍⬛</div>
+  <h1>Binxi Cat <span id="day">Daily</span></h1>
+  <p id="challenge">Everyone gets the same shelf. Can you beat your friend?</p>
+  <p>One try per day. The shelf resets at midnight UTC.</p>
+  <a class="btn" id="openApp" hidden>Open Binxi</a>
+  <noscript><p>Enable JavaScript to open this challenge, or open Daily in Binxi.</p></noscript>
+  <a class="install" href="https://testflight.apple.com/join/MZKedgx5">Get Binxi on TestFlight</a>
+  <p class="hint">New here? Install Binxi on TestFlight, then return to this page and tap Open Binxi.
+     Choose Play Daily when you’re ready to use your try.</p>
+</main>
 <script>
-  // ?day=N personalizes the headline; the app link tries the custom scheme.
-  var m = location.search.match(/[?&]day=(\d+)/);
-  if (m) document.getElementById('day').textContent = 'Daily #' + m[1];
-  document.getElementById('openApp').addEventListener('click', function (e) {
-    e.preventDefault();
-    location.href = 'binxicat://daily/' + (m ? m[1] : '');
-  });
+  const params = new URLSearchParams(location.search);
+  // Match the app's integer range without rounding the score.
+  function numberToken(name) {
+    const values = params.getAll(name);
+    const value = values[0];
+    if (values.length !== 1 || !/^(0|[1-9][0-9]{0,18})$/.test(value)) return null;
+    if (value.length === 19 && value > '9223372036854775807') return null;
+    return value;
+  }
+
+  const day = numberToken('day');
+  const score = numberToken('score');
+  const challenge = document.getElementById('challenge');
+  const openApp = document.getElementById('openApp');
+  if (params.has('day') && (!day || day === '0')) {
+    challenge.textContent = 'This challenge link is invalid. Ask your friend to share it again.';
+    document.querySelector('.hint').textContent = 'You can still play today’s Daily from the Binxi menu.';
+  } else {
+    const target = day && score !== null ? '?score=' + score : '';
+    openApp.href = 'binxicat://daily/' + (day || '') + target;
+    openApp.hidden = false;
+    if (day) {
+      document.getElementById('day').textContent = 'Daily #' + day;
+      const today = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 86400000) + 1;
+      if (Number(day) < today) {
+        challenge.textContent = 'This challenge has expired. Open Binxi to find today’s shelf on the menu.';
+      } else if (Number(day) > today) {
+        challenge.textContent = 'This shelf is not open yet. Check back on the day of the challenge.';
+      } else if (score !== null) {
+        challenge.textContent = 'Your friend scored ' + score + (score === '1' ? ' point.' : ' points.') +
+          ' Play today’s shelf or compare your score if you’ve already played.';
+      }
+    }
+  }
 </script>
 </body>
 </html>
