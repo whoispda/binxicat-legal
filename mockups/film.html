@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film — Binxi</title>
+<link rel="stylesheet" href="shared.css">
+<script>
+document.documentElement.dataset.frame = (location.search.match(/frame=(\d)/) || [])[1] || "";
+</script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #07060f;
+  --ink: #f4f1ea;
+  --muted: rgba(244, 241, 234, 0.72);
+  --lamp: #e5ba75;
+  --signal: #6ce5d6;
+  --land: cubic-bezier(.2, 1.35, .35, 1);
+  --soft: cubic-bezier(.2, .8, .2, 1);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.mock-bar {
+  position: fixed;
+  background: rgba(7, 6, 15, 0.55);
+  color: rgba(244, 241, 234, 0.55);
+  border-bottom: 0;
+}
+.mock-bar strong { color: var(--ink); font-weight: 550; }
+.mock-bar a { color: rgba(244, 241, 234, 0.55); }
+.mock-bar a[aria-current="page"] { color: var(--lamp); }
+
+/* Stuck world. The screenshot is the room, not a phone picture. */
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #07060f;
+  overflow: hidden;
+}
+
+.world img {
+  position: absolute;
+  inset: -8%;
+  width: 118%;
+  height: 118%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 640ms var(--soft);
+  will-change: opacity;
+}
+
+.world img.is-on { opacity: 1; }
+
+.world img[data-shot="menu"] { object-position: center 8%; }
+.world img[data-shot="play"] { object-position: center 22%; }
+.world img[data-shot="map"] { object-position: center 48%; }
+
+.world .veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 6, 15, 0.28) 0%, rgba(7, 6, 15, 0.02) 18%, rgba(7, 6, 15, 0.45) 42%, rgba(7, 6, 15, 0.94) 62%, #07060f 78%),
+    radial-gradient(ellipse at 72% 12%, rgba(229, 186, 117, 0.2), transparent 36%);
+  pointer-events: none;
+}
+
+html[data-frame="2"] .chapter:not(#rooms) { display: none; }
+html[data-frame="1"] .chapter:not(#play) { display: none; }
+html[data-frame] .line { transform: none; }
+html[data-frame="1"] .world img { opacity: 0; }
+html[data-frame="1"] .world img[data-shot="play"] { opacity: 1; }
+html[data-frame="2"] .world img { opacity: 0; }
+html[data-frame="2"] .world img[data-shot="map"] { opacity: 1; }
+
+.scroll {
+  position: relative;
+  z-index: 1;
+}
+
+.chapter {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 6.5rem 1.35rem 12vh;
+  width: min(920px, 100%);
+}
+
+.kicker {
+  margin: 0 0 0.9rem;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lamp);
+}
+
+h1, h2 {
+  margin: 0;
+  max-width: 11ch;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(3.4rem, 11vw, 7.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.line { display: block; }
+.is-armed .line { transform: translateY(110%); }
+.is-in .line { transform: none; transition: transform 780ms var(--land); transition-delay: calc(var(--i, 0) * 90ms); }
+
+.chapter p {
+  margin: 1.15rem 0 0;
+  max-width: 26ch;
+  font-size: clamp(1.05rem, 2.4vw, 1.28rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.cta {
+  margin-top: 1.6rem;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 980px;
+  background: var(--ink);
+  color: #14120c;
+  text-decoration: none;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  transition: transform 500ms var(--land), background 180ms var(--soft);
+}
+.cta:hover { background: #fff; }
+.cta:active {
+  transform: scale(1.06, 0.9);
+  transition: transform 120ms var(--soft);
+}
+.cta:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+.end {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 4rem 1.35rem 3.5rem;
+  background: #07060f;
+  width: min(720px, 100%);
+}
+
+.end p {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-wrap: balance;
+  max-width: 16ch;
+}
+
+.end .fine {
+  margin-top: 1.1rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+  max-width: 36ch;
+}
+
+.end a { color: var(--lamp); }
+
+footer.site {
+  position: relative;
+  z-index: 1;
+  background: #07060f;
+  padding: 0 1.35rem 2rem;
+  color: rgba(244, 241, 234, 0.4);
+  font-size: 0.82rem;
+}
+
+@media (min-width: 900px) {
+  .chapter, .end { padding-left: 7vw; }
+  footer.site { padding-left: 7vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-armed .line, .is-in .line { transform: none; transition: none; }
+  .cta:active { transform: none; }
+  .world { position: absolute; height: 100svh; }
+  .world img { opacity: 0.35; }
+  .world img[data-shot="play"] { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar">
+  <strong>Film</strong>
+  <nav aria-label="Mockups">
+    <a href="index.html">All</a>
+    <a href="film.html" aria-current="page">Film</a>
+    <a href="a-premium.html">A+</a>
+    <a href="../index.html">Live</a>
+  </nav>
+</div>
+
+<div class="world" aria-hidden="true">
+  <img data-shot="menu" src="../assets/appstore-1-menu.png" alt="">
+  <img data-shot="play" class="is-on" src="../assets/appstore-2-gameplay.png" alt="">
+  <img data-shot="map" src="../assets/appstore-3-journey.png" alt="">
+  <div class="veil"></div>
+</div>
+
+<main class="scroll" id="main">
+  <section class="chapter" id="open" data-shot="play" aria-labelledby="title">
+    <p class="kicker">Binxi Cat</p>
+    <h1 id="title">
+      <span class="mask"><span class="line" style="--i:0">Be a Cat.</span></span>
+      <span class="mask"><span class="line" style="--i:1">Cause Chaos.</span></span>
+    </h1>
+    <p>The house is asleep.<br>The shelf is not.</p>
+    <a class="cta" href="#play">See it move</a>
+  </section>
+
+  <section class="chapter" id="play" data-shot="play" aria-labelledby="play-title">
+    <p class="kicker">Classic</p>
+    <h2 id="play-title" data-rise>One tap. Things fly.</h2>
+    <p>Time every swat. Let the fishbowl pass. Freeze when the owner looks in.</p>
+  </section>
+
+  <section class="chapter" id="night" data-shot="menu" aria-labelledby="night-title">
+    <p class="kicker">Daily</p>
+    <h2 id="night-title" data-rise>One ranked try.</h2>
+    <p>Same shelf for everyone. A new one at midnight.</p>
+  </section>
+
+  <section class="chapter" id="rooms" data-shot="map" aria-labelledby="rooms-title">
+    <p class="kicker">Journey</p>
+    <h2 id="rooms-title" data-rise>Thirty rooms.</h2>
+    <p>House. Alley. Museum. Pin a postcard home.</p>
+  </section>
+
+  <section class="end" aria-label="Privacy">
+    <p>Quiet on purpose.</p>
+    <p class="fine">No ads. No tracking. Progress stays on your device. <a href="../privacy.html">Privacy</a> · <a href="../support.html">Support</a></p>
+  </section>
+</main>
+<footer class="site">© 2026 Clumsy Cloud Studio</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = /(?:\?|&)still=1(?:&|$)/.test(location.search);
+  var frame = (location.search.match(/frame=(\d)/) || [])[1];
+  var shots = {
+    menu: document.querySelector('[data-shot="menu"]'),
+    play: document.querySelector('img[data-shot="play"]'),
+    map: document.querySelector('img[data-shot="map"]')
+  };
+
+  function show(name) {
+    Object.keys(shots).forEach(function (key) {
+      shots[key].classList.toggle('is-on', key === name);
+    });
+  }
+
+  document.querySelectorAll('h1').forEach(function (h) { h.classList.add('is-armed'); });
+  document.querySelectorAll('[data-rise]').forEach(function (h) {
+    if (reduce || still) return;
+    var text = h.textContent.trim();
+    var words = text.split(/\s+/);
+    h.setAttribute('aria-label', text);
+    h.textContent = '';
+    var spans = words.map(function (w, k) {
+      var sp = document.createElement('span');
+      sp.textContent = w + (k < words.length - 1 ? ' ' : '');
+      sp.setAttribute('aria-hidden', 'true');
+      h.appendChild(sp);
+      return sp;
+    });
+    var lines = [], top = null;
+    spans.forEach(function (sp) {
+      if (sp.offsetTop !== top) { lines.push([]); top = sp.offsetTop; }
+      lines[lines.length - 1].push(sp);
+    });
+    h.textContent = '';
+    lines.forEach(function (ws, i) {
+      var m = document.createElement('span');
+      var l = document.createElement('span');
+      m.className = 'mask';
+      l.className = 'line';
+      l.style.setProperty('--i', i);
+      l.setAttribute('aria-hidden', 'true');
+      ws.forEach(function (sp) { l.appendChild(sp); });
+      m.appendChild(l);
+      h.appendChild(m);
+    });
+    h.classList.add('is-armed');
+  });
+
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  chapters.forEach(function (ch) {
+    var head = ch.querySelector('h1, [data-rise]');
+    if (!head) return;
+    if (reduce || still) { head.classList.add('is-in'); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) head.classList.add('is-in');
+      });
+    }, { threshold: 0.45 });
+    io.observe(ch);
+  });
+
+  if (reduce) return;
+
+  var active = 'play';
+  function pick() {
+    if (frame) {
+      var ids = ['open', 'play', 'rooms'];
+      var names = ['play', 'play', 'map'];
+      var id = ids[Number(frame)] || 'open';
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView();
+      show(names[Number(frame)] || 'play');
+      document.querySelectorAll('h1, [data-rise]').forEach(function (h) { h.classList.add('is-in'); });
+      return;
+    }
+    var mid = window.innerHeight * 0.46;
+    var next = active;
+    chapters.forEach(function (ch) {
+      var r = ch.getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) next = ch.getAttribute('data-shot');
+    });
+    if (next && next !== active) {
+      active = next;
+      show(next);
+    }
+  }
+  pick();
+  if (!frame) {
+    window.addEventListener('scroll', pick, { passive: true });
+    window.addEventListener('resize', pick);
+  }
+})();
+</script>
+</body>
+</html>
