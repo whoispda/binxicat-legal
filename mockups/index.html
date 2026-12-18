@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binxi site mockups — pick a direction</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #07090f;
+  --ink: #ebeaec;
+  --muted: #9aa6b2;
+  --lamp: #f0c14b;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.mock-bar {
+  background: rgba(7, 9, 15, 0.85);
+  border-bottom: 1px solid rgba(235, 234, 236, 0.1);
+  color: var(--muted);
+}
+.mock-bar strong { color: var(--ink); }
+.mock-bar a { color: var(--muted); }
+
+.wrap {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.intro {
+  margin: 0.85rem 0 2rem;
+  color: var(--muted);
+  max-width: 42ch;
+  font-size: 1.05rem;
+}
+
+.dirs {
+  display: grid;
+  gap: 1rem;
+}
+
+a.dir {
+  display: block;
+  padding: 1.25rem 1.2rem 1.35rem;
+  border: 1px solid rgba(235, 234, 236, 0.14);
+  border-radius: 18px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+a.dir:hover {
+  border-color: rgba(240, 193, 75, 0.55);
+  background: rgba(240, 193, 75, 0.05);
+}
+
+.letter {
+  margin: 0 0 0.35rem;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lamp);
+}
+
+a.dir h2 {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+a.dir p {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 48ch;
+}
+
+.note {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.note a { color: var(--lamp); }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <strong>Binxi mockups</strong>
+  <nav aria-label="Mockups">
+    <a href="index.html" aria-current="page">All</a>
+    <a href="a-device-stage.html">A</a>
+    <a href="b-paper-night.html">B</a>
+    <a href="c-one-scroll.html">C</a>
+    <a href="../index.html">Live site</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <h1>Three ways toward Apple-bar.</h1>
+  <p class="intro">Same Binxi words, fonts, and real App Store shots. Different composition. Open each, then tell me A, B, or C — or mix.</p>
+
+  <div class="dirs">
+    <a class="dir" href="a-device-stage.html">
+      <p class="letter">A · Device Stage</p>
+      <h2>Phone as sculpture</h2>
+      <p>Night stage, soft lamp glow, floating iPhone at a slight tilt, then alternating feature beats. Closest to a classic Apple product page.</p>
+    </a>
+    <a class="dir" href="b-paper-night.html">
+      <p class="letter">B · Paper Night</p>
+      <h2>Light stage, dark game</h2>
+      <p>Warm paper background; the pixel night lives inside the phones. Typographic modes list. Unexpected contrast — the product is the darkness.</p>
+    </a>
+    <a class="dir" href="c-one-scroll.html">
+      <p class="letter">C · One Scroll</p>
+      <h2>One idea per screen</h2>
+      <p>Full-viewport film: hero, Classic, Daily, Journey, privacy whisper. Maximum restraint. Feels like an Arcade trailer page.</p>
+    </a>
+  </div>
+
+  <p class="note">Preserved: Inter Tight, lamp gold, teal signal, real screenshots, privacy story. Not live until you pick. <a href="../index.html">Current site</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · One Scroll — Binxi mockup</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #03040a;
+  --ink: #f7f6f8;
+  --muted: rgba(247, 246, 248, 0.58);
+  --lamp: #f0c14b;
+  --signal: #6ce5d6;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.mock-bar {
+  background: rgba(3, 4, 10, 0.65);
+  border-bottom: 1px solid rgba(247, 246, 248, 0.06);
+  color: var(--muted);
+}
+.mock-bar strong { color: var(--ink); }
+.mock-bar a { color: var(--muted); }
+.mock-bar a[aria-current="page"] { color: var(--lamp); }
+
+.panel {
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 5rem 1.25rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(240, 193, 75, 0.12), transparent 50%),
+    linear-gradient(180deg, transparent 60%, rgba(3, 4, 10, 0.85) 100%);
+  pointer-events: none;
+}
+
+.panel-inner {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 100%);
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.panel h1,
+.panel h2 {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.panel h1 {
+  font-size: clamp(3.4rem, 11vw, 6.2rem);
+}
+
+.panel h2 {
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+  max-width: 12ch;
+}
+
+.meta {
+  margin: 0;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lamp);
+}
+
+.lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.12rem;
+  max-width: 28ch;
+}
+
+.cta {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0.7rem 1.35rem;
+  border-radius: 980px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 140ms var(--ease);
+}
+.cta:active { transform: scale(0.98); }
+
+.panel .phone {
+  margin-top: 0.5rem;
+}
+
+.panel--menu { background: #070916; }
+.panel--play {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(108, 229, 214, 0.1), transparent 45%),
+    #05060f;
+}
+.panel--map {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(240, 193, 75, 0.1), transparent 48%),
+    #06070f;
+}
+
+.panel--quiet {
+  min-height: 70svh;
+  background: var(--bg);
+}
+.panel--quiet::after { display: none; }
+.panel--quiet p {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.55rem, 3.5vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.panel--quiet .links {
+  margin-top: 1.25rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.panel--quiet a { color: var(--lamp); }
+
+.hint {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 246, 248, 0.35);
+  animation: pulse 2.4s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+footer {
+  padding: 1.5rem 1.25rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+  border-top: 1px solid rgba(247, 246, 248, 0.06);
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar">
+  <strong>C · One Scroll</strong>
+  <nav aria-label="Mockups">
+    <a href="index.html">All</a>
+    <a href="a-device-stage.html">A</a>
+    <a href="b-paper-night.html">B</a>
+    <a href="c-one-scroll.html" aria-current="page">C</a>
+    <a href="../index.html">Live site</a>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="panel" aria-labelledby="title">
+    <div class="panel-inner">
+      <p class="meta">Binxi Cat</p>
+      <h1 id="title">Be a Cat.<br>Cause Chaos.</h1>
+      <p class="lede">One tap. The shelf remembers nothing.</p>
+      <a class="cta" href="#classic">Scroll the night</a>
+      <div class="phone phone--lg" aria-hidden="true">
+        <img src="../assets/appstore-2-gameplay.png" width="640" height="1391" alt="">
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Scroll</p>
+  </section>
+
+  <section class="panel panel--menu" id="classic" aria-labelledby="classic-title">
+    <div class="panel-inner">
+      <p class="meta">Classic</p>
+      <h2 id="classic-title">Keep the combo alive.</h2>
+      <div class="phone" aria-hidden="true">
+        <img src="../assets/appstore-1-menu.png" width="640" height="1391" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel--play" aria-labelledby="daily-title">
+    <div class="panel-inner">
+      <p class="meta">Daily</p>
+      <h2 id="daily-title">One ranked try.</h2>
+      <div class="phone" aria-hidden="true">
+        <img src="../assets/appstore-2-gameplay.png" width="640" height="1391" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel--map" aria-labelledby="journey-title">
+    <div class="panel-inner">
+      <p class="meta">Journey</p>
+      <h2 id="journey-title">Thirty rooms.</h2>
+      <div class="phone" aria-hidden="true">
+        <img src="../assets/appstore-3-journey.png" width="640" height="1391" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel--quiet" aria-label="Privacy">
+    <div class="panel-inner">
+      <p>Quiet on purpose. No ads. No tracking.</p>
+      <p class="links"><a href="../privacy.html">Privacy</a> · <a href="../support.html">Support</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Clumsy Cloud Studio · Mockup C — not live</footer>
+</body>
+</html>

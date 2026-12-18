@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · Device Stage — Binxi mockup</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #05060a;
+  --ink: #f5f4f6;
+  --muted: rgba(245, 244, 246, 0.62);
+  --lamp: #f0c14b;
+  --signal: #6ce5d6;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.mock-bar {
+  background: rgba(5, 6, 10, 0.72);
+  border-bottom: 1px solid rgba(245, 244, 246, 0.08);
+  color: var(--muted);
+}
+.mock-bar strong { color: var(--ink); }
+.mock-bar a { color: var(--muted); }
+.mock-bar a[aria-current="page"] { color: var(--lamp); }
+
+.hero {
+  min-height: calc(100svh - 48px);
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem 1.25rem 3.5rem;
+  width: min(1180px, 100%);
+  margin-inline: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 10% -20% auto;
+  height: 70%;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(240, 193, 75, 0.18), transparent 55%),
+    radial-gradient(ellipse at 55% 60%, rgba(108, 229, 214, 0.08), transparent 50%);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.05fr 0.95fr;
+    padding: 1.5rem 1.5rem 3rem;
+  }
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  max-width: 28rem;
+  animation: none;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.eyebrow {
+  margin: 0 0 1.1rem;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lamp);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  font-size: clamp(3.2rem, 9vw, 5.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 1.25rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 28ch;
+}
+
+.cta {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 980px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: transform 140ms var(--ease), background 180ms var(--ease);
+}
+.cta:hover { background: #fff; }
+.cta:active { transform: scale(0.98); }
+
+.stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+  animation: none;
+}
+
+.stage .phone {
+  transform: rotate(-6deg) translateY(8px);
+}
+
+.stage .glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 193, 75, 0.35), transparent 68%);
+  filter: blur(20px);
+  z-index: -1;
+}
+
+.beat {
+  width: min(1180px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 5.5rem 0;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  border-top: 1px solid rgba(245, 244, 246, 0.08);
+}
+
+@media (min-width: 900px) {
+  .beat {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding: 7rem 0;
+  }
+  .beat--flip .copy-col { order: 2; }
+  .beat--flip .media-col { order: 1; }
+}
+
+.beat .label {
+  margin: 0 0 0.75rem;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.beat h2 {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.beat p {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 30ch;
+}
+
+.media-col {
+  display: grid;
+  place-items: center;
+}
+
+.whisper {
+  width: min(720px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 5rem 0 6rem;
+  text-align: center;
+}
+
+.whisper p {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  color: rgba(245, 244, 246, 0.88);
+  text-wrap: balance;
+}
+
+.whisper .sub {
+  margin-top: 1rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.whisper a {
+  color: var(--lamp);
+}
+
+footer {
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid rgba(245, 244, 246, 0.08);
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar">
+  <strong>A · Device Stage</strong>
+  <nav aria-label="Mockups">
+    <a href="index.html">All</a>
+    <a href="a-device-stage.html" aria-current="page">A</a>
+    <a href="b-paper-night.html">B</a>
+    <a href="c-one-scroll.html">C</a>
+    <a href="../index.html">Live site</a>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="copy">
+      <p class="eyebrow">Binxi Cat · iPhone</p>
+      <h1 id="title">Be a Cat.<br>Cause Chaos.</h1>
+      <p class="lede">The house is asleep. The shelf is not. One tap. Things fly.</p>
+      <a class="cta" href="#daily">See how it plays</a>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="phone phone--lg">
+        <img src="../assets/appstore-2-gameplay.png" width="640" height="1391" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="beat" id="daily" aria-labelledby="classic-title">
+    <div class="copy-col">
+      <p class="label">Classic</p>
+      <h2 id="classic-title">Keep the combo alive.</h2>
+      <p>Time every swat. Let the fishbowl pass. Freeze when the owner looks in.</p>
+    </div>
+    <div class="media-col">
+      <div class="phone">
+        <img src="../assets/appstore-1-menu.png" width="640" height="1391" alt="Binxi home menu">
+      </div>
+    </div>
+  </section>
+
+  <section class="beat beat--flip" aria-labelledby="daily-title">
+    <div class="copy-col">
+      <p class="label">Daily</p>
+      <h2 id="daily-title">One ranked try.</h2>
+      <p>Same shelf for everyone. Challenge a friend. New shelf at midnight UTC.</p>
+    </div>
+    <div class="media-col">
+      <div class="phone">
+        <img src="../assets/appstore-2-gameplay.png" width="640" height="1391" alt="Gameplay">
+      </div>
+    </div>
+  </section>
+
+  <section class="beat" aria-labelledby="journey-title">
+    <div class="copy-col">
+      <p class="label">Journey</p>
+      <h2 id="journey-title">Thirty rooms.</h2>
+      <p>House, Alley, Museum. Earn stars. Open chests. Pin a postcard home.</p>
+    </div>
+    <div class="media-col">
+      <div class="phone">
+        <img src="../assets/appstore-3-journey.png" width="640" height="1391" alt="Journey map">
+      </div>
+    </div>
+  </section>
+
+  <section class="whisper" aria-label="Privacy">
+    <p>Quiet on purpose. No ads. No tracking. Progress stays on your device.</p>
+    <p class="sub"><a href="../privacy.html">Privacy Policy</a> · <a href="../support.html">Support</a></p>
+  </section>
+</main>
+
+<footer>© 2026 Clumsy Cloud Studio · Mockup A — not live</footer>
+</body>
+</html>

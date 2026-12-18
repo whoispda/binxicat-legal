@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Paper Night — Binxi mockup</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f1ec;
+  --ink: #12141a;
+  --muted: rgba(18, 20, 26, 0.58);
+  --lamp: #b8860b;
+  --signal: #0d8f82;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(240, 193, 75, 0.12), transparent 45%),
+    linear-gradient(180deg, #f7f5f0 0%, var(--bg) 40%, #ebe8e1 100%);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.mock-bar {
+  background: rgba(243, 241, 236, 0.8);
+  border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+  color: var(--muted);
+}
+.mock-bar strong { color: var(--ink); }
+.mock-bar a { color: var(--muted); }
+.mock-bar a[aria-current="page"] { color: var(--lamp); }
+
+.hero {
+  min-height: calc(100svh - 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem 1.25rem 3rem;
+  gap: 2.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lamp);
+}
+
+h1 {
+  margin: 0.85rem 0 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  font-size: clamp(3rem, 10vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 1rem auto 0;
+  max-width: 32ch;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cta {
+  margin-top: 1.4rem;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0.7rem 1.4rem;
+  border-radius: 980px;
+  background: var(--ink);
+  color: #f7f5f0;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 140ms var(--ease), background 180ms var(--ease);
+}
+.cta:hover { background: #000; }
+.cta:active { transform: scale(0.98); }
+
+.cluster {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.85rem;
+  width: min(920px, 100%);
+  padding: 0.5rem 0 0;
+  animation: none;
+}
+
+@keyframes soft {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.cluster .phone {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 28px 60px rgba(18, 20, 26, 0.22);
+}
+
+.cluster .phone:nth-child(1) {
+  transform: rotate(-8deg) translateY(18px);
+  opacity: 0.92;
+}
+.cluster .phone:nth-child(2) {
+  transform: translateY(0);
+  z-index: 2;
+}
+.cluster .phone:nth-child(3) {
+  transform: rotate(8deg) translateY(18px);
+  opacity: 0.92;
+}
+
+@media (max-width: 700px) {
+  .cluster .phone:nth-child(1),
+  .cluster .phone:nth-child(3) {
+    display: none;
+  }
+}
+
+.story {
+  width: min(980px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 4rem 0 2rem;
+}
+
+.story h2 {
+  margin: 0 0 2.5rem;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.row {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid rgba(18, 20, 26, 0.1);
+}
+
+@media (min-width: 780px) {
+  .row {
+    grid-template-columns: 140px 1fr;
+    gap: 2.5rem;
+    align-items: baseline;
+  }
+}
+
+.row .num {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.row h3 {
+  margin: 0 0 0.4rem;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+}
+
+.row p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 42ch;
+  font-size: 1.05rem;
+}
+
+.privacy {
+  width: min(720px, calc(100% - 2.5rem));
+  margin: 1rem auto 0;
+  padding: 4rem 0 5rem;
+  text-align: center;
+}
+
+.privacy h2 {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 550;
+  font-size: clamp(1.7rem, 3.2vw, 2.15rem);
+  letter-spacing: -0.035em;
+}
+
+.privacy p {
+  margin: 0.85rem auto 0;
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+.privacy a {
+  color: var(--lamp);
+}
+
+footer {
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid rgba(18, 20, 26, 0.1);
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar">
+  <strong>B · Paper Night</strong>
+  <nav aria-label="Mockups">
+    <a href="index.html">All</a>
+    <a href="a-device-stage.html">A</a>
+    <a href="b-paper-night.html" aria-current="page">B</a>
+    <a href="c-one-scroll.html">C</a>
+    <a href="../index.html">Live site</a>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">Binxi Cat · iPhone</p>
+      <h1 id="title">Be a Cat.<br>Cause Chaos.</h1>
+      <p class="lede">A night-shelf arcade. Swat the vase. Spare the fishbowl. Challenge a friend on the Daily.</p>
+      <a class="cta" href="#modes">Explore the modes</a>
+    </div>
+    <div class="cluster" aria-hidden="true">
+      <div class="phone phone--sm">
+        <img src="../assets/appstore-1-menu.png" width="640" height="1391" alt="">
+      </div>
+      <div class="phone phone--lg">
+        <img src="../assets/appstore-2-gameplay.png" width="640" height="1391" alt="">
+      </div>
+      <div class="phone phone--sm">
+        <img src="../assets/appstore-3-journey.png" width="640" height="1391" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="modes" aria-labelledby="modes-title">
+    <h2 id="modes-title">Three ways to knock things over.</h2>
+    <article class="row">
+      <p class="num">Classic</p>
+      <div>
+        <h3>Keep the combo alive</h3>
+        <p>Time every swat. Let the fishbowl pass. Freeze when the owner looks in.</p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="num">Daily</p>
+      <div>
+        <h3>One ranked try</h3>
+        <p>Same shelf for everyone. Challenge a friend. New shelf at midnight UTC.</p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="num">Journey</p>
+      <div>
+        <h3>Thirty rooms</h3>
+        <p>House, Alley, Museum. Earn stars, open chests, pin a postcard home.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Quiet on purpose.</h2>
+    <p>No ads. No tracking SDKs. No account. Progress stays on your device — and your iCloud when available.</p>
+    <p style="margin-top:1.2rem"><a href="../privacy.html">Privacy Policy</a> · <a href="../support.html">Support</a></p>
+  </section>
+</main>
+
+<footer>© 2026 Clumsy Cloud Studio · Mockup B — not live</footer>
+</body>
+</html>
