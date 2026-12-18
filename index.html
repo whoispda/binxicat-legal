@@ -3,99 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Binxi Cat — one-tap night-shelf arcade for iPhone. Swat the vase, spare the fishbowl, and challenge a friend on the Daily. No ads. No account.">
+<meta name="description" content="Binxi Cat — one-tap night-shelf arcade for iPhone. Swat the vase, spare the fishbowl, challenge a friend on the Daily. No ads. No account.">
 <title>Binxi Cat — Be a Cat. Cause Chaos.</title>
 <link rel="icon" href="assets/app-icon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="shell site-header">
+
+<header class="site-header">
   <a class="brand" href="index.html">
-    <img src="assets/app-icon.png" width="44" height="44" alt="">
-    <span class="brand-name">Binxi Cat</span>
+    <img src="assets/app-icon.png" width="40" height="40" alt="">
+    <span class="brand-name">Binxi</span>
   </a>
   <nav class="nav" aria-label="Site">
-    <a href="#play">Play</a>
+    <a href="#modes">Play</a>
     <a href="#privacy">Privacy</a>
     <a href="support.html">Support</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="shell hero" aria-labelledby="hero-title">
-    <div>
-      <p class="eyebrow">iPhone arcade · free to play</p>
-      <h1 id="hero-title">Be a Cat.<br>Cause Chaos.</h1>
-      <p class="lede">The house is asleep. The shelf is not. One tap, total destruction — and one ranked Daily try to prove it.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#play">See how it plays</a>
-        <a class="btn btn-quiet" href="#privacy">Privacy, plainly</a>
-      </div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <img src="assets/appstore-2-gameplay.png" width="1242" height="2688" alt="">
     </div>
-    <div class="phone-stage" aria-hidden="true">
-      <div class="phone">
-        <img src="assets/appstore-2-gameplay.png" width="640" height="1391" alt="">
+    <div class="hero-copy">
+      <p class="meta">iPhone · one tap · free</p>
+      <h1 id="hero-title">Be a Cat.<br>Cause Chaos.</h1>
+      <p class="lede">The house is asleep. The shelf is not. Knock it off — then send a friend your Daily score.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#shots">See the shelves</a>
+        <a class="btn btn-quiet" href="#privacy">Privacy</a>
       </div>
     </div>
   </section>
 
-  <section class="shell section" id="play" aria-labelledby="play-title">
-    <h2 id="play-title">One shelf. One paw. Zero survivors.</h2>
-    <p class="intro">Tap when the vase reaches your paw. Let the fishbowl pass. Swipe up for a moth. If the owner looks in — freeze.</p>
-    <div class="cards">
-      <article class="card">
-        <h3>Classic</h3>
-        <p>Time your swats, stack a combo, and see how long the apartment can take it.</p>
+  <section class="shell modes" id="modes" aria-labelledby="modes-title">
+    <h2 id="modes-title" class="visually-hidden" style="position:absolute;left:-9999px">How you play</h2>
+    <div class="modes-grid">
+      <article class="mode">
+        <p class="label">01 · Classic</p>
+        <h2>Keep the combo alive</h2>
+        <p>Time every swat. Let the fishbowl pass. Freeze when the owner looks in.</p>
       </article>
-      <article class="card">
-        <h3>Daily</h3>
-        <p>Everyone gets the same shelf and one ranked try. Challenge a friend. A new shelf opens at midnight UTC.</p>
+      <article class="mode">
+        <p class="label">02 · Daily</p>
+        <h2>One ranked try</h2>
+        <p>Same shelf for everyone. Challenge a friend. New shelf at midnight UTC.</p>
       </article>
-      <article class="card">
-        <h3>Journey</h3>
-        <p>Thirty levels through the House, the Alley, and the Museum. Earn stars, open chests, pin postcards.</p>
+      <article class="mode">
+        <p class="label">03 · Journey</p>
+        <h2>Thirty rooms</h2>
+        <p>House, Alley, Museum. Earn stars, open chests, pin a postcard home.</p>
       </article>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <img src="assets/appstore-1-menu.png" width="640" height="1391" alt="Binxi Cat home menu with the pixel cat on a night shelf" loading="lazy">
-        <figcaption>Home before the chaos starts.</figcaption>
+  </section>
+
+  <section class="shell shots" id="shots" aria-labelledby="shots-title">
+    <div class="shots-head">
+      <h2 id="shots-title">A night in the apartment.</h2>
+      <p>Tap when it reaches your paw. Watch it fly. Share the moment it all went wrong.</p>
+    </div>
+    <div class="shot-rail">
+      <figure>
+        <img src="assets/appstore-1-menu.png" width="640" height="1391" alt="Binxi home menu with the pixel cat on a night shelf" loading="lazy">
+        <figcaption>Home before the chaos.</figcaption>
       </figure>
-      <figure class="shot">
+      <figure>
         <img src="assets/appstore-2-gameplay.png" width="640" height="1391" alt="Gameplay with objects flying off the shelf" loading="lazy">
         <figcaption>One tap. Things fly.</figcaption>
       </figure>
-      <figure class="shot">
-        <img src="assets/appstore-3-journey.png" width="640" height="1391" alt="Journey map across rooms in the house" loading="lazy">
+      <figure>
+        <img src="assets/appstore-3-journey.png" width="640" height="1391" alt="Journey map across rooms" loading="lazy">
         <figcaption>Journey through the rooms.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="shell section" id="privacy" aria-labelledby="privacy-title">
-    <h2 id="privacy-title">Quiet on purpose.</h2>
+  <section class="shell privacy" id="privacy" aria-labelledby="privacy-title">
     <div class="privacy-panel">
       <p class="pill">Data not collected</p>
-      <p>Binxi Cat has no ads, no tracking SDKs, and no game servers of ours. Your progress lives on your device (and your own iCloud when available). Purchases and Game Center stay with Apple.</p>
+      <h2 id="privacy-title">Quiet on purpose.</h2>
+      <p>No ads. No tracking SDKs. No game servers of ours. Progress stays on your device (and your iCloud when available). Purchases and Game Center stay with Apple.</p>
       <ul>
         <li>No account to create</li>
         <li>No advertising or analytics SDKs</li>
         <li>Optional Binxi+ is a one-time App Store purchase</li>
       </ul>
       <div class="actions">
-        <a class="btn btn-primary" href="privacy.html">Read the Privacy Policy</a>
-        <a class="btn btn-quiet" href="support.html">Get support</a>
+        <a class="btn btn-primary" href="privacy.html">Privacy Policy</a>
+        <a class="btn btn-quiet" href="support.html">Support</a>
       </div>
     </div>
   </section>
 
-  <section class="shell section" aria-labelledby="plus-title">
+  <section class="shell plus" aria-labelledby="plus-title">
     <h2 id="plus-title">Play free. Upgrade once if you want.</h2>
-    <p class="intro">Binxi+ is optional: Daily practice, extra coats, Midnight Jazz, and lifetime stats. Family Sharing included. Restore from Settings anytime.</p>
+    <p>Binxi+ adds Daily practice, extra coats, Midnight Jazz, and lifetime stats. Family Sharing included. Restore from Settings anytime.</p>
   </section>
 </main>
 
@@ -105,7 +110,7 @@
     <nav aria-label="Footer">
       <a href="privacy.html">Privacy</a>
       <a href="support.html">Support</a>
-      <a href="mailto:whoispda@gmail.com?subject=Binxi%20Cat">Contact</a>
+      <a href="mailto:contact@clumsycloud.com?subject=Binxi%20Cat">contact@clumsycloud.com</a>
     </nav>
   </div>
 </footer>
